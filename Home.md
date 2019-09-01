@@ -21,7 +21,9 @@ Reduxのようなアーキテクチャを用いたとしても、各自が同じ
 
 ## サンプル画面の仕様を確認
 とはいえで、画面的な仕様を決めないことには、Reduxでのコード設計もできないというものなので、  
-とりあえず、本件で利用している画面の仕様を以下に記します。
+とりあえず、本件で利用している画面の仕様を以下に記します。  
+
+![2019-08-31 214633](https://user-images.githubusercontent.com/4892112/64070712-abc39280-cca2-11e9-85d7-0c05a9ca166c.png)
 
 画面については、MaterialUIのログインテンプレートを利用いたしました。  
 https://material-ui.com/getting-started/templates/sign-in/
@@ -36,3 +38,50 @@ https://material-ui.com/getting-started/templates/sign-in/
 
 ## 実装の確認
 とりあえず、src以下のディレクトリ構成はこんな感じで。  
+```
+src
+│  App.css
+│  App.test.tsx
+│  App.tsx
+│  index.css
+│  index.tsx
+│  logo.svg
+│  react-app-env.d.ts
+│  serviceWorker.ts
+│
+├─actions
+│      SigninAction.ts
+│
+├─containers
+│      signinContainer.ts
+│
+├─presentationals
+│      SigninComponent.tsx
+│
+├─states
+│      SigninState.ts
+│
+└─store
+        store.ts
+```
+## Actionの実装
+先にも記載しましたが、
+> * メールアドレスの入力
+> * パスワードの入力
+> * ログインボタンを押下し、snackbarを表示する
+
+を反映させると、以下の記述になります。
+https://github.com/poropi/SampleReactApp/blob/master/src/actions/SigninAction.ts
+```
+import actionCreatorFactory from 'typescript-fsa';
+
+
+const actionCreator = actionCreatorFactory();
+
+
+export const signinActions = {
+  updateEmail: actionCreator<{email:string}>('ACTIONS_UPDATE_EMAIL'),
+  updatePassword: actionCreator<{password:string}>('ACTIONS_UPDATE_PASSWORD'),
+  showNotification: actionCreator<{isOpen:boolean}>('ACTIONS_SHOW_NOTIFICATION'),
+};
+```
